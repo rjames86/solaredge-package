@@ -1,0 +1,545 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": { "type": "datasource", "uid": "grafana" },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "target": { "limit": 100, "matchAny": false, "tags": [], "type": "dashboard" },
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 }, "id": 14, "panels": [], "title": "Current Data", "type": "row" },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 }, { "color": "blue", "value": 80 } ] },
+          "unit": "watt"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 1 },
+      "id": 6,
+      "options": {
+        "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showPercentChange": false, "text": {}, "textMode": "auto", "wideLayout": true
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [], "measurement": "sensor__power_production", "orderByTime": "ASC", "policy": "default",
+          "queryType": "randomWalk", "refId": "A", "resultFormat": "time_series",
+          "select": [ [ { "params": ["value"], "type": "field" } ] ], "tags": []
+        }
+      ],
+      "title": "Current power", "type": "stat"
+    },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" }, "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 }, { "color": "dark-green", "value": 80 } ] },
+          "unit": "watth"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 1 },
+      "id": 8,
+      "options": {
+        "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showPercentChange": false, "text": {}, "textMode": "auto", "wideLayout": true
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [], "measurement": "sensor__energy_production", "orderByTime": "ASC", "policy": "default",
+          "refId": "A", "resultFormat": "time_series",
+          "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "sum" } ] ], "tags": []
+        }
+      ],
+      "title": "Total Energy", "type": "stat"
+    },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" }, "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 }, { "color": "red", "value": 80 } ] },
+          "unit": "watth"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 1 },
+      "id": 24,
+      "options": {
+        "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showPercentChange": false, "text": {}, "textMode": "auto", "wideLayout": true
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [], "measurement": "sensor__energy_consumption", "orderByTime": "ASC", "policy": "default",
+          "refId": "A", "resultFormat": "time_series",
+          "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "sum" } ] ], "tags": []
+        }
+      ],
+      "title": "Total Consumption", "type": "stat"
+    },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" }, "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "text", "value": 0 } ] },
+          "unit": "dateTimeFromNow"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 1 },
+      "id": 11,
+      "options": {
+        "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "/^Time$/", "values": false },
+        "showPercentChange": false, "textMode": "auto", "wideLayout": true
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [], "measurement": "sensor__energy_import", "orderByTime": "ASC", "policy": "default",
+          "refId": "A", "resultFormat": "time_series",
+          "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "last" } ] ], "tags": []
+        }
+      ],
+      "title": "Last Updated", "type": "stat"
+    },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto",
+            "barAlignment": 0, "barWidthFactor": 0.6, "drawStyle": "line", "fillOpacity": 0, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "insertNulls": false, "lineInterpolation": "smooth",
+            "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 }, { "color": "red", "value": 80 } ] },
+          "unit": "watth"
+        },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "sensor__energy_consumption.cumulative_sum" }, "properties": [ { "id": "displayName", "value": "Total Consumption" } ] },
+          { "matcher": { "id": "byName", "options": "sensor__energy_feedin.cumulative_sum" }, "properties": [ { "id": "displayName", "value": "Total Export to Grid" } ] },
+          { "matcher": { "id": "byName", "options": "sensor__energy_import.cumulative_sum" }, "properties": [ { "id": "displayName", "value": "Total Import from Grid" } ] },
+          { "matcher": { "id": "byName", "options": "sensor__energy_production.cumulative_sum" }, "properties": [ { "id": "displayName", "value": "Total Production" } ] },
+          { "matcher": { "id": "byName", "options": "sensor__energy_self_consumption.cumulative_sum" }, "properties": [ { "id": "displayName", "value": "Total Self Consumption" } ] }
+        ]
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 6 },
+      "id": 2,
+      "options": {
+        "legend": { "calcs": ["lastNotNull"], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": false, "mode": "multi", "sort": "none" }
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [], "measurement": "/sensor__energy_.*/", "orderByTime": "ASC", "policy": "default",
+          "query": "SELECT cumulative_sum(\"value\") FROM /sensor__energy_.*/ WHERE $timeFilter",
+          "queryType": "randomWalk", "rawQuery": false, "refId": "A", "resultFormat": "time_series",
+          "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "cumulative_sum" } ] ], "tags": []
+        }
+      ],
+      "title": "Cumulative Energy", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto",
+            "barAlignment": 0, "barWidthFactor": 0.6, "drawStyle": "line", "fillOpacity": 11, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "insertNulls": false, "lineInterpolation": "smooth",
+            "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 }, { "color": "red", "value": 80 } ] },
+          "unit": "watt"
+        },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "sensor__power_consumption" }, "properties": [ { "id": "displayName", "value": "Total Consumption" } ] },
+          { "matcher": { "id": "byName", "options": "sensor__power_feedin" }, "properties": [ { "id": "displayName", "value": "Export to Grid" } ] },
+          { "matcher": { "id": "byName", "options": "sensor__power_import" }, "properties": [ { "id": "displayName", "value": "Import from Grid" } ] },
+          { "matcher": { "id": "byName", "options": "sensor__power_production" }, "properties": [ { "id": "displayName", "value": "Production" } ] },
+          { "matcher": { "id": "byName", "options": "sensor__power_self_consumption" }, "properties": [ { "id": "displayName", "value": "Consumption from Solar" } ] },
+          {
+            "__systemRef": "hideSeriesFrom",
+            "matcher": { "id": "byNames", "options": { "mode": "exclude", "names": ["sensor__power_import.value", "sensor__power_consumption.value"], "prefix": "All except:", "readOnly": true } },
+            "properties": [ { "id": "custom.hideFrom", "value": { "legend": false, "tooltip": true, "viz": true } } ]
+          }
+        ]
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 6 },
+      "id": 4,
+      "options": {
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": false, "mode": "multi", "sort": "none" }
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [], "measurement": "/sensor__power.*/", "orderByTime": "ASC", "policy": "default",
+          "queryType": "randomWalk", "refId": "A", "resultFormat": "time_series",
+          "select": [ [ { "params": ["value"], "type": "field" } ] ], "tags": []
+        }
+      ],
+      "title": "Power", "type": "timeseries"
+    },
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 15 }, "id": 21, "panels": [], "title": "Power and Energy", "type": "row" },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "hideFrom": { "legend": false, "tooltip": false, "viz": false } },
+          "mappings": [],
+          "unit": "watth"
+        },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "Export" }, "properties": [ { "id": "color", "value": { "fixedColor": "semi-dark-green", "mode": "fixed" } } ] },
+          { "matcher": { "id": "byName", "options": "Self Consumption" }, "properties": [ { "id": "color", "value": { "fixedColor": "blue", "mode": "fixed" } } ] }
+        ]
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "id": 20,
+      "options": {
+        "displayLabels": ["value", "percent"],
+        "legend": { "displayMode": "list", "placement": "right", "showLegend": true, "values": [] },
+        "pieType": "donut", "reduceOptions": { "calcs": ["sum"], "fields": "", "values": false }, "sort": "desc",
+        "tooltip": { "hideZeros": false, "mode": "single", "sort": "none" }
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "alias": "Self Consumption", "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [], "hide": false, "measurement": "sensor__energy_self_consumption", "orderByTime": "ASC", "policy": "default",
+          "refId": "B", "resultFormat": "time_series", "select": [ [ { "params": ["value"], "type": "field" } ] ], "tags": []
+        },
+        {
+          "alias": "Export", "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [], "hide": false, "measurement": "sensor__energy_feedin", "orderByTime": "ASC", "policy": "default",
+          "refId": "A", "resultFormat": "time_series", "select": [ [ { "params": ["value"], "type": "field" } ] ], "tags": []
+        }
+      ],
+      "title": "Systems Production", "type": "piechart"
+    },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "hideFrom": { "legend": false, "tooltip": false, "viz": false } },
+          "mappings": [],
+          "unit": "watt"
+        },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "Energy Self Consumption" }, "properties": [ { "id": "color", "value": { "fixedColor": "semi-dark-green", "mode": "fixed" } } ] },
+          { "matcher": { "id": "byName", "options": "Energy Import" }, "properties": [ { "id": "color", "value": { "fixedColor": "semi-dark-red", "mode": "fixed" } } ] }
+        ]
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "id": 19,
+      "options": {
+        "displayLabels": ["value", "percent"],
+        "legend": { "displayMode": "list", "placement": "right", "showLegend": true, "values": [] },
+        "pieType": "donut", "reduceOptions": { "calcs": ["sum"], "fields": "", "values": false }, "sort": "desc",
+        "tooltip": { "hideZeros": false, "mode": "single", "sort": "none" }
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "alias": "Energy Import", "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [], "measurement": "sensor__energy_import", "orderByTime": "ASC", "policy": "default",
+          "refId": "A", "resultFormat": "time_series", "select": [ [ { "params": ["value"], "type": "field" } ] ], "tags": []
+        },
+        {
+          "alias": "Energy Self Consumption", "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [], "hide": false, "measurement": "sensor__energy_self_consumption", "orderByTime": "ASC", "policy": "default",
+          "refId": "B", "resultFormat": "time_series", "select": [ [ { "params": ["value"], "type": "field" } ] ], "tags": []
+        }
+      ],
+      "title": "Consumption", "type": "piechart"
+    },
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 24 }, "id": 15, "panels": [], "title": "Yearly Overview", "type": "row" },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto",
+            "fillOpacity": 80, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "lineWidth": 0, "scaleDistribution": { "type": "linear" }, "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 }, { "color": "red", "value": 80 } ] },
+          "unit": "watth"
+        },
+        "overrides": [ { "matcher": { "id": "byName", "options": "month" }, "properties": [ { "id": "unit", "value": "none" } ] } ]
+      },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 25 },
+      "id": 22,
+      "options": {
+        "barRadius": 0, "barWidth": 1, "fullHighlight": false, "groupWidth": 0.74,
+        "legend": { "calcs": [], "displayMode": "list", "placement": "right", "showLegend": false },
+        "orientation": "auto", "showValue": "always", "stacking": "none", "text": { "valueSize": 16 },
+        "tooltip": { "hideZeros": false, "mode": "single", "sort": "none" },
+        "xField": "month", "xTickLabelRotation": 0, "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [ { "params": ["year::tag"], "type": "tag" }, { "params": ["month::tag"], "type": "tag" } ],
+          "measurement": "sensor__energy_production", "orderByTime": "DESC", "policy": "default",
+          "query": "SELECT sum(\"value\") FROM \"sensor__energy_production\" GROUP BY \"year\"::tag, \"month\"::tag",
+          "rawQuery": false, "refId": "A", "resultFormat": "time_series",
+          "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "sum" } ] ], "tags": []
+        }
+      ],
+      "timeFrom": "now-4y", "title": "Production — Year over Year",
+      "transformations": [
+        { "id": "joinByLabels", "options": { "join": ["month"], "value": "year" } },
+        { "id": "convertFieldType", "options": { "conversions": [ { "destinationType": "number", "targetField": "month" } ], "fields": {} } },
+        { "id": "sortBy", "options": { "fields": {}, "sort": [ { "desc": false, "field": "month" } ] } },
+        { "id": "organize", "options": { "excludeByName": {}, "indexByName": { "2023": 1, "2024": 2, "2025": 3, "2026": 4, "month": 0 }, "renameByName": {} } }
+      ],
+      "type": "barchart"
+    },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto",
+            "fillOpacity": 80, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "lineWidth": 0, "scaleDistribution": { "type": "linear" }, "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 }, { "color": "red", "value": 80 } ] },
+          "unit": "watth"
+        },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "month" }, "properties": [ { "id": "unit", "value": "none" } ] },
+          { "matcher": { "id": "byName", "options": "self_consumption" }, "properties": [ { "id": "displayName", "value": "Self-Consumption" }, { "id": "color", "value": { "fixedColor": "blue", "mode": "fixed" } }, { "id": "custom.stacking", "value": { "group": "A", "mode": "normal" } } ] },
+          { "matcher": { "id": "byName", "options": "feedin" }, "properties": [ { "id": "displayName", "value": "Export" }, { "id": "color", "value": { "fixedColor": "semi-dark-green", "mode": "fixed" } }, { "id": "custom.stacking", "value": { "group": "A", "mode": "normal" } } ] },
+          { "matcher": { "id": "byName", "options": "import" }, "properties": [ { "id": "displayName", "value": "Import" }, { "id": "color", "value": { "fixedColor": "semi-dark-red", "mode": "fixed" } }, { "id": "custom.stacking", "value": { "group": "A", "mode": "normal" } } ] }
+        ]
+      },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 34 },
+      "id": 23,
+      "options": {
+        "barRadius": 0, "barWidth": 0.8, "fullHighlight": false, "groupWidth": 0.74,
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "orientation": "auto", "showValue": "never", "stacking": "normal", "text": { "valueSize": 16 },
+        "tooltip": { "hideZeros": false, "mode": "multi", "sort": "none" },
+        "xField": "month", "xTickLabelRotation": 0, "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "alias": "self_consumption", "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [ { "params": ["month::tag"], "type": "tag" }, { "params": ["entity_id::tag"], "type": "tag" } ],
+          "measurement": "sensor__energy_self_consumption", "orderByTime": "ASC", "policy": "default",
+          "refId": "A", "resultFormat": "time_series", "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "sum" } ] ], "tags": []
+        },
+        {
+          "alias": "feedin", "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [ { "params": ["month::tag"], "type": "tag" }, { "params": ["entity_id::tag"], "type": "tag" } ],
+          "measurement": "sensor__energy_feedin", "orderByTime": "ASC", "policy": "default",
+          "refId": "B", "resultFormat": "time_series", "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "sum" } ] ], "tags": []
+        },
+        {
+          "alias": "import", "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [ { "params": ["month::tag"], "type": "tag" }, { "params": ["entity_id::tag"], "type": "tag" } ],
+          "measurement": "sensor__energy_import", "orderByTime": "ASC", "policy": "default",
+          "refId": "C", "resultFormat": "time_series", "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "sum" } ] ], "tags": []
+        }
+      ],
+      "timeFrom": "now/y", "title": "Energy Flow (This Year)",
+      "transformations": [
+        { "id": "joinByLabels", "options": { "join": ["month"], "value": "entity_id" } },
+        { "id": "renameByRegex", "options": { "regex": "solaredge_energy_(.*)", "renamePattern": "$1" } },
+        { "id": "convertFieldType", "options": { "conversions": [ { "destinationType": "number", "targetField": "month" } ], "fields": {} } },
+        { "id": "sortBy", "options": { "fields": {}, "sort": [ { "desc": false, "field": "month" } ] } }
+      ],
+      "type": "barchart"
+    },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto",
+            "fillOpacity": 80, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "lineWidth": 0, "scaleDistribution": { "type": "linear" }, "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 }, { "color": "red", "value": 80 } ] },
+          "unit": "watth"
+        },
+        "overrides": [ { "matcher": { "id": "byName", "options": "month" }, "properties": [ { "id": "unit", "value": "none" } ] } ]
+      },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 43 },
+      "id": 25,
+      "options": {
+        "barRadius": 0, "barWidth": 1, "fullHighlight": false, "groupWidth": 0.74,
+        "legend": { "calcs": [], "displayMode": "list", "placement": "right", "showLegend": false },
+        "orientation": "auto", "showValue": "always", "stacking": "none", "text": { "valueSize": 16 },
+        "tooltip": { "hideZeros": false, "mode": "single", "sort": "none" },
+        "xField": "month", "xTickLabelRotation": 0, "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [ { "params": ["year::tag"], "type": "tag" }, { "params": ["month::tag"], "type": "tag" } ],
+          "measurement": "sensor__energy_consumption", "orderByTime": "DESC", "policy": "default",
+          "refId": "A", "resultFormat": "time_series",
+          "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "sum" } ] ], "tags": []
+        }
+      ],
+      "timeFrom": "now-4y", "title": "Consumption — Year over Year",
+      "transformations": [
+        { "id": "joinByLabels", "options": { "join": ["month"], "value": "year" } },
+        { "id": "convertFieldType", "options": { "conversions": [ { "destinationType": "number", "targetField": "month" } ], "fields": {} } },
+        { "id": "sortBy", "options": { "fields": {}, "sort": [ { "desc": false, "field": "month" } ] } },
+        { "id": "organize", "options": { "excludeByName": {}, "indexByName": { "2023": 1, "2024": 2, "2025": 3, "2026": 4, "month": 0 }, "renameByName": {} } }
+      ],
+      "type": "barchart"
+    },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "custom": { "align": "auto", "cellOptions": { "type": "auto" }, "footer": { "reducers": [] }, "inspect": false },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 }, { "color": "red", "value": 80 } ] },
+          "unit": "watt"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 12, "w": 12, "x": 0, "y": 52 },
+      "id": 18,
+      "options": { "cellHeight": "sm", "showHeader": true, "sortBy": [ { "desc": true, "displayName": "sum" } ] },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [ { "params": ["1d"], "type": "time" } ],
+          "measurement": "sensor__energy_production", "orderByTime": "DESC", "policy": "default",
+          "query": "SELECT sum(\"value\") FROM \"sensor__energy_production\" GROUP BY time(1d) ORDER BY time DESC tz('America/Denver')\n",
+          "queryType": "randomWalk", "rawQuery": true, "refId": "A", "resultFormat": "table",
+          "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "sum" } ] ], "tags": [],
+          "tz": "America/Denver"
+        }
+      ],
+      "timeFrom": "now-4y", "title": "Top Production Days", "type": "table"
+    },
+    {
+      "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto",
+            "fillOpacity": 80, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "lineWidth": 0, "scaleDistribution": { "type": "linear" }, "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [], "max": 1, "min": 0,
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "red", "value": 0 }, { "color": "orange", "value": 0.3 }, { "color": "green", "value": 0.6 } ] },
+          "unit": "percentunit"
+        },
+        "overrides": [ { "matcher": { "id": "byName", "options": "month" }, "properties": [ { "id": "unit", "value": "none" } ] } ]
+      },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 64 },
+      "id": 26,
+      "options": {
+        "barRadius": 0, "barWidth": 0.8, "fullHighlight": false, "groupWidth": 0.74,
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom", "showLegend": false },
+        "orientation": "auto", "showValue": "always", "stacking": "none", "text": { "valueSize": 14 },
+        "tooltip": { "hideZeros": false, "mode": "single", "sort": "none" },
+        "xField": "month", "xTickLabelRotation": 0, "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "alias": "self_consumption", "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [ { "params": ["month::tag"], "type": "tag" }, { "params": ["entity_id::tag"], "type": "tag" } ],
+          "measurement": "sensor__energy_self_consumption", "orderByTime": "ASC", "policy": "default",
+          "refId": "A", "resultFormat": "time_series", "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "sum" } ] ], "tags": []
+        },
+        {
+          "alias": "consumption", "datasource": { "type": "influxdb", "uid": "af29dcjunt5hcd" },
+          "groupBy": [ { "params": ["month::tag"], "type": "tag" }, { "params": ["entity_id::tag"], "type": "tag" } ],
+          "measurement": "sensor__energy_consumption", "orderByTime": "ASC", "policy": "default",
+          "refId": "B", "resultFormat": "time_series", "select": [ [ { "params": ["value"], "type": "field" }, { "params": [], "type": "sum" } ] ], "tags": []
+        }
+      ],
+      "timeFrom": "now/y", "title": "Self-Sufficiency % (This Year, Solar Share of Consumption)",
+      "transformations": [
+        { "id": "joinByLabels", "options": { "join": ["month"], "value": "entity_id" } },
+        { "id": "renameByRegex", "options": { "regex": "solaredge_energy_(.*)", "renamePattern": "$1" } },
+        { "id": "convertFieldType", "options": { "conversions": [ { "destinationType": "number", "targetField": "month" } ], "fields": {} } },
+        { "id": "sortBy", "options": { "fields": {}, "sort": [ { "desc": false, "field": "month" } ] } },
+        { "id": "calculateField", "options": { "alias": "Self-Sufficiency", "binary": { "left": "self_consumption", "operator": "/", "right": "consumption" }, "mode": "binary", "replaceFields": false } },
+        { "id": "organize", "options": { "excludeByName": { "consumption": true, "self_consumption": true }, "indexByName": {}, "renameByName": {} } }
+      ],
+      "type": "barchart"
+    }
+  ],
+  "preload": false,
+  "refresh": "",
+  "schemaVersion": 42,
+  "tags": ["solar"],
+  "templating": { "list": [] },
+  "time": { "from": "now/d", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Solar",
+  "uid": "cHgN0cw4k",
+  "version": 1,
+  "weekStart": ""
+}

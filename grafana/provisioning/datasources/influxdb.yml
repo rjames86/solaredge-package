@@ -1,0 +1,15 @@
+apiVersion: 1
+
+datasources:
+  - name: InfluxDB
+    uid: af29dcjunt5hcd
+    type: influxdb
+    access: proxy
+    url: ${INFLUX_URL}
+    isDefault: true
+    jsonData:
+      version: InfluxQL
+      dbName: ${INFLUX_BUCKET}
+      httpMode: GET
+    secureJsonData:
+      password: ${INFLUX_TOKEN}

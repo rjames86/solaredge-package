@@ -1,0 +1,57 @@
+services:
+  influxdb:
+    image: influxdb:2
+    container_name: solaredge-influxdb
+    env_file: .env
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_ADMIN_USER}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_ADMIN_PASSWORD}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN}
+    volumes:
+      - ./data/influxdb:/var/lib/influxdb2
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8086/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  influx-dbrp-init:
+    image: influxdb:2
+    env_file: .env
+    depends_on:
+      influxdb:
+        condition: service_healthy
+    volumes:
+      - ./init/dbrp-init.sh:/dbrp-init.sh:ro
+    entrypoint: ["/bin/sh", "/dbrp-init.sh"]
+    restart: "no"
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: solaredge-grafana
+    env_file: .env
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards/files
+      - ./data/grafana:/var/lib/grafana
+    depends_on:
+      - influxdb
+    restart: unless-stopped
+
+  solaredge-collector:
+    build: ./collector
+    container_name: solaredge-collector
+    env_file: .env
+    volumes:
+      - ./data/collector:/var/lib/solaredge_collector
+    depends_on:
+      - influxdb
+    restart: unless-stopped
